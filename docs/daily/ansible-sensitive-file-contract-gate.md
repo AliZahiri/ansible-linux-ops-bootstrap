@@ -2,7 +2,7 @@
 
 <!-- daily-pr-task: ansible-sensitive-file-contract-gate -->
 
-Managed SSH, sudoers, and private-certificate files need an explicit ownership and permission contract. This offline gate validates supplied Ansible result metadata: unique approved paths, root ownership, a restrictive allowlisted mode, an immutable SHA-256 observation, and the role that managed the file. It does not read host files or execute a playbook.
+Managed SSH, sudoers, and private-certificate files need an explicit ownership and permission contract. This offline gate validates supplied Ansible result metadata: unique normalized paths that remain under an approved root, root ownership, a restrictive allowlisted mode, an immutable SHA-256 observation, and the role that managed the file. It does not read host files or execute a playbook.
 
 ## Portfolio Value
 
