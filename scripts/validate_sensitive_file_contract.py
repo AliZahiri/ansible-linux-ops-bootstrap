@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+import posixpath
 
 
 _SHA256 = re.compile(r"[0-9a-f]{64}\Z")
@@ -9,7 +10,8 @@ _ALLOWED_MODES = {"0400", "0440", "0600", "0640"}
 
 
 def _under_root(path: str, roots: tuple[str, ...]) -> bool:
-    return any(path.startswith(root + "/") for root in roots)
+    normalized = posixpath.normpath(path)
+    return any(normalized.startswith(root + "/") for root in roots)
 
 
 def sensitive_file_contract_violations(files: list[dict[str, object]], *, allowed_roots: tuple[str, ...] = _DEFAULT_ROOTS) -> tuple[str, ...]:
@@ -24,10 +26,11 @@ def sensitive_file_contract_violations(files: list[dict[str, object]], *, allowe
         path = item.get("path")
         if not isinstance(path, str) or not _under_root(path, allowed_roots):
             violations.append(f"file_{index}:path_must_be_under_an_allowed_root")
-        if isinstance(path, str) and path in seen_paths:
+        normalized_path = posixpath.normpath(path) if isinstance(path, str) else None
+        if normalized_path is not None and normalized_path in seen_paths:
             violations.append(f"file_{index}:path_must_be_unique")
-        if isinstance(path, str):
-            seen_paths.add(path)
+        if normalized_path is not None:
+            seen_paths.add(normalized_path)
         if item.get("owner") != "root" or item.get("group") != "root":
             violations.append(f"file_{index}:ownership_must_be_root_root")
         if item.get("mode") not in _ALLOWED_MODES:

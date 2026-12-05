@@ -26,6 +26,11 @@ class AnsibleSensitiveFileContractGateTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             sensitive_file_contract_violations([], allowed_roots=("etc/ssh",))
 
+    def test_path_traversal_cannot_escape_an_allowed_root(self):
+        file = {"path": "/etc/ssh/../shadow", "owner": "root", "group": "root", "mode": "0600", "sha256": DIGEST, "managed_by_role": "common"}
+        violations = sensitive_file_contract_violations([file])
+        self.assertIn("file_0:path_must_be_under_an_allowed_root", violations)
+
 
 if __name__ == "__main__":
     unittest.main()
