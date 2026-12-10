@@ -2,7 +2,7 @@
 
 <!-- daily-pr-task: linux-filesystem-mount-safety-gate -->
 
-Filesystem hardening should be verified against declared mount evidence before a host is considered compliant. This offline gate requires a root mount, unique absolute targets, explicit filesystem types and options, and policy-driven options such as nodev, nosuid, or noexec for sensitive paths.
+Filesystem hardening should be verified against declared mount evidence before a host is considered compliant. This offline gate canonicalizes absolute targets before checking uniqueness and policy options, then requires a root mount, explicit filesystem types and options, and policy-driven options such as nodev, nosuid, or noexec for sensitive paths.
 
 ## Portfolio Value
 
