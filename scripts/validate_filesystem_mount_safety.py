@@ -1,6 +1,14 @@
 from __future__ import annotations
 
+import posixpath
 from pathlib import PurePosixPath
+
+
+def _canonical_target(target: str) -> str:
+    normalized = posixpath.normpath(target)
+    if normalized.startswith("//"):
+        normalized = "/" + normalized.lstrip("/")
+    return normalized
 
 
 def filesystem_mount_safety_violations(mounts: list[dict[str, object]], required_options: dict[str, set[str]]) -> tuple[str, ...]:
@@ -13,6 +21,7 @@ def filesystem_mount_safety_violations(mounts: list[dict[str, object]], required
         if not isinstance(target, str) or not PurePosixPath(target).is_absolute():
             violations.append(f"mount_{index}:target_must_be_absolute")
             continue
+        target = _canonical_target(target)
         if target in seen_targets:
             violations.append(f"mount_{index}:target_must_be_unique")
         seen_targets.add(target)

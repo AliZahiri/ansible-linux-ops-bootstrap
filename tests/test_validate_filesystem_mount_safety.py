@@ -14,3 +14,14 @@ class LinuxFilesystemMountSafetyTests(unittest.TestCase):
         self.assertIn("mount_2:target_must_be_unique", violations)
         self.assertIn("mount_1:required_option_nosuid_is_missing", violations)
         self.assertIn("root_mount_is_required", violations)
+
+    def test_traversal_aliases_are_canonicalized_for_policy_and_uniqueness(self):
+        mounts = [
+            {"target": "/", "fstype": "ext4", "options": ["defaults"]},
+            {"target": "/srv/../tmp", "fstype": "tmpfs", "options": ["nodev"]},
+            {"target": "/tmp", "fstype": "tmpfs", "options": ["nodev", "nosuid"]},
+        ]
+        violations = filesystem_mount_safety_violations(mounts, {"/tmp": {"nodev", "nosuid", "noexec"}})
+        self.assertIn("mount_1:required_option_nosuid_is_missing", violations)
+        self.assertIn("mount_1:required_option_noexec_is_missing", violations)
+        self.assertIn("mount_2:target_must_be_unique", violations)
