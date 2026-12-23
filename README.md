@@ -114,5 +114,7 @@ names from the playbooks under review.
 - Add Docker Compose app deployment role
 - Add PostgreSQL backup and restore role
 - Add Loki/Promtail role
-- Add SSH host-key rotation and staged authentication migration controls
+- SSH host-key rotation and staged authentication migration controls are
+  validated offline with non-secret evidence; see
+  [the rotation evidence gate](docs/daily/ssh-host-key-rotation-evidence-gate.md)
 - Add CIS-inspired hardening tasks
