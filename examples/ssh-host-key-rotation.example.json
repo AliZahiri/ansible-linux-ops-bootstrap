@@ -1,0 +1,13 @@
+[
+  {
+    "host": "api-1.example.com",
+    "previous_fingerprint": "SHA256:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "current_fingerprint": "SHA256:BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+    "stage": "overlap",
+    "strict_host_key_checking": true,
+    "rotated_at": "2026-12-20T08:00:00Z",
+    "verified_at": "2026-12-21T08:00:00Z",
+    "rollback_until": "2026-12-27T08:00:00Z",
+    "rollback_available": true
+  }
+]

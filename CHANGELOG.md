@@ -15,6 +15,8 @@ replace an operator's change review or a live restore drill.
 - Authorized-key checks for provenance, expiry, restrictions, and permitted
   source addresses.
 - Focused tests and examples for the new SSH and systemd controls.
+- An offline SSH host-key rotation evidence gate with staged overlap, strict
+  verification, and rollback-window checks.
 
 ### Changed
 
