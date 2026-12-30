@@ -27,6 +27,14 @@ class SshHostKeyEvidenceGateTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             ssh_host_key_evidence_violations([], now=NOW, maximum_age_seconds=0)
 
+    def test_non_object_observation_is_rejected_without_crashing(self):
+        violations = ssh_host_key_evidence_violations(
+            [{"host": "api-1.example.com"}, "not-an-observation"],
+            now=NOW,
+        )
+
+        self.assertIn("host_1:host_observation_must_be_an_object", violations)
+
 
 if __name__ == "__main__":
     unittest.main()

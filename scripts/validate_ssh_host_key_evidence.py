@@ -17,16 +17,19 @@ def _timestamp(value: object) -> datetime | None:
     return parsed if parsed.tzinfo is not None and parsed.utcoffset() is not None else None
 
 
-def ssh_host_key_evidence_violations(hosts: list[dict[str, object]], *, now: datetime, maximum_age_seconds: int = 2592000) -> tuple[str, ...]:
+def ssh_host_key_evidence_violations(hosts: object, *, now: datetime, maximum_age_seconds: int = 2592000) -> tuple[str, ...]:
     if now.tzinfo is None or now.utcoffset() is None:
         raise ValueError("current time must be timezone-aware")
     if not isinstance(maximum_age_seconds, int) or isinstance(maximum_age_seconds, bool) or maximum_age_seconds <= 0:
         raise ValueError("maximum age must be a positive integer")
-    if not hosts:
+    if not isinstance(hosts, list) or not hosts:
         return ("at_least_one_host_key_observation_is_required",)
     violations: list[str] = []
     seen_hosts: set[str] = set()
     for position, host in enumerate(hosts):
+        if not isinstance(host, dict):
+            violations.append(f"host_{position}:host_observation_must_be_an_object")
+            continue
         name = str(host.get("host", "")).strip().lower()
         if not name:
             violations.append(f"host_{position}:host_is_required")
@@ -50,5 +53,5 @@ def ssh_host_key_evidence_violations(hosts: list[dict[str, object]], *, now: dat
     return tuple(violations)
 
 
-def ssh_host_key_evidence_is_current(hosts: list[dict[str, object]], **policy: object) -> bool:
+def ssh_host_key_evidence_is_current(hosts: object, **policy: object) -> bool:
     return not ssh_host_key_evidence_violations(hosts, **policy)
